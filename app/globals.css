@@ -1,0 +1,538 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light Mode - Cream & Sage Green Theme */
+:root {
+  --background: #f5f0e1;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #2d5016;
+  --primary-foreground: #ffffff;
+  --secondary: #8fbc8f;
+  --secondary-foreground: #1a1a1a;
+  --muted: #e8e0cc;
+  --muted-foreground: #4a4a4a;
+  --accent: #8fbc8f;
+  --accent-foreground: #1a1a1a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d4c9b0;
+  --input: #e8e0cc;
+  --ring: #8fbc8f;
+  --radius: 0.75rem;
+}
+
+/* Dark Mode - Deep Charcoal & Teal Theme */
+.dark {
+  --background: #0f1419;
+  --foreground: #e5e7eb;
+  --card: #1a1f26;
+  --card-foreground: #e5e7eb;
+  --popover: #1a1f26;
+  --popover-foreground: #e5e7eb;
+  --primary: #5eead4;
+  --primary-foreground: #0f1419;
+  --secondary: #98d8c8;
+  --secondary-foreground: #0f1419;
+  --muted: #1a1f26;
+  --muted-foreground: #9ca3af;
+  --accent: #98d8c8;
+  --accent-foreground: #0f1419;
+  --destructive: #f87171;
+  --destructive-foreground: #0f1419;
+  --border: #2d3748;
+  --input: #2d3748;
+  --ring: #5eead4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+  
+  /* Better text rendering */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins tracking-tight;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Improve readability */
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+/* ==================== PREMIUM ANIMATIONS ==================== */
+
+/* Shimmer effect for premium elements */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 3s infinite;
+}
+
+/* Gradient animation */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Pulse glow effect */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(94, 234, 212, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(94, 234, 212, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Bounce gentle */
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+/* Fade in up */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+/* Scale in */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out;
+}
+
+/* Slide in from left */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.6s ease-out;
+}
+
+/* Slide in from right */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s ease-out;
+}
+
+/* ==================== TICKER SECTION ==================== */
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-content {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.ticker-content:hover {
+  animation-play-state: paused;
+}
+
+/* ==================== GLASSMORPHISM ==================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(26, 31, 38, 0.6);
+  border: 1px solid rgba(94, 234, 212, 0.1);
+}
+
+.glass-nav {
+  background: rgba(245, 240, 225, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(45, 80, 22, 0.1);
+}
+
+.dark .glass-nav {
+  background: rgba(15, 20, 25, 0.85);
+  border-bottom: 1px solid rgba(94, 234, 212, 0.1);
+}
+
+/* ==================== SPOTLIGHT CARD EFFECT ==================== */
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(94, 234, 212, 0.15),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* ==================== GRADIENT TEXT ==================== */
+
+.gradient-text {
+  background: linear-gradient(135deg, #2d5016 0%, #8fbc8f 50%, #5eead4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.dark .gradient-text {
+  background: linear-gradient(135deg, #5eead4 0%, #98d8c8 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==================== SCROLL EFFECTS ==================== */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2d5016, #8fbc8f, #5eead4);
+  z-index: 100;
+  transition: width 0.1s ease-out;
+}
+
+.dark .scroll-progress {
+  background: linear-gradient(90deg, #5eead4, #98d8c8, #ffffff);
+}
+
+/* ==================== GRAIN TEXTURE ==================== */
+
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.dark .grain-overlay {
+  opacity: 0.05;
+}
+
+/* ==================== BUTTON STYLES ==================== */
+
+.btn-primary {
+  @apply px-6 py-3 rounded-xl font-semibold text-white bg-primary hover:bg-primary/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-xl font-semibold text-foreground bg-secondary hover:bg-secondary/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95;
+}
+
+.btn-outline {
+  @apply px-6 py-3 rounded-xl font-semibold border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-200 hover:scale-105 active:scale-95;
+}
+
+/* ==================== CARD STYLES ==================== */
+
+.card-premium {
+  @apply bg-card rounded-2xl border border-border shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-[1.02];
+}
+
+.card-glass {
+  @apply rounded-2xl backdrop-blur-md bg-white/10 dark:bg-black/20 border border-white/20 dark:border-white/10 shadow-xl;
+}
+
+/* ==================== TEXT SHADOWS FOR BETTER READABILITY ==================== */
+
+.text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.text-shadow-xl {
+  text-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark mode text shadows */
+.dark .text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.dark .text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.dark .text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+.dark .text-shadow-xl {
+  text-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+}
+
+/* ==================== BETTER CONTRAST FOR LIGHT BACKGROUNDS ==================== */
+
+/* Force dark text on light backgrounds */
+.bg-cream,
+.bg-sage,
+.bg-light {
+  color: #1a1a1a !important;
+}
+
+.bg-cream h1,
+.bg-cream h2,
+.bg-cream h3,
+.bg-cream h4,
+.bg-cream h5,
+.bg-cream h6,
+.bg-sage h1,
+.bg-sage h2,
+.bg-sage h3,
+.bg-sage h4,
+.bg-sage h5,
+.bg-sage h6 {
+  color: #2d5016 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure spotlight cards have proper contrast */
+.spotlight-card {
+  background: rgba(26, 31, 38, 0.95) !important;
+  color: #e5e7eb !important;
+}
+
+.spotlight-card h1,
+.spotlight-card h2,
+.spotlight-card h3,
+.spotlight-card h4,
+.spotlight-card h5,
+.spotlight-card h6 {
+  color: #ffffff !important;
+}
+
+/* ==================== SELECTION COLORS ==================== */
+
+::selection {
+  background-color: #8fbc8f;
+  color: #1a1a1a;
+}
+
+.dark ::selection {
+  background-color: #5eead4;
+  color: #0f1419;
+}
+
+/* ==================== SCROLLBAR STYLING ==================== */
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 6px;
+  border: 3px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* ==================== FOCUS STYLES ==================== */
+
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ==================== LOADING SPINNER ==================== */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ==================== PREMIUM HOVER EFFECTS ==================== */
+
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(94, 234, 212, 0.4);
+}
+
+/* ==================== RESPONSIVE UTILITIES ==================== */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 60px;
+  }
+  
+  .text-responsive {
+    font-size: clamp(1rem, 4vw, 1.5rem);
+  }
+  
+  .heading-responsive {
+    font-size: clamp(2rem, 8vw, 4rem);
+  }
+}
+
+/* ==================== PRINT STYLES ==================== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+}
